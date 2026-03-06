@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoltisAI — Konsultasi Kelistrikan Berbasis AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#020810;--bg2:#04101e;--surf:#081526;--surf2:#0c1d33;
+  --c:#00e5ff;--c2:#00b0d4;--cdim:rgba(0,229,255,.07);--cb:rgba(0,229,255,.16);
+  --or:#ff6d3a;--gr:#00e676;--yl:#ffd600;
+  --t:#d8eeff;--t2:#5a88a8;--t3:#1e3d56;
+  --bdr:rgba(0,229,255,.1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font-family:'Exo 2',sans-serif;overflow-x:hidden}
+
+/* grid bg */
+body::before{content:'';position:fixed;inset:0;
+  background:linear-gradient(var(--bdr) 1px,transparent 1px) 0 0/70px 70px,
+             linear-gradient(90deg,var(--bdr) 1px,transparent 1px) 0 0/70px 70px;
+  pointer-events:none;z-index:0;opacity:.45}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 56px;height:60px;
+    background:rgba(2,8,16,.92);backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--bdr)}
+nav::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--c) 40%,transparent);opacity:.35}
+.logo{font-family:'Orbitron',sans-serif;font-size:19px;font-weight:700;
+      color:var(--t);text-decoration:none;letter-spacing:3px}
+.logo em{font-style:normal;color:var(--c);
+  filter:drop-shadow(0 0 8px rgba(0,229,255,.6))}
+.nav-r{display:flex;align-items:center;gap:32px}
+.nl{font-size:11px;font-weight:500;color:var(--t2);text-decoration:none;
+    letter-spacing:1.5px;text-transform:uppercase;transition:color .2s}
+.nl:hover{color:var(--c)}
+.nav-wa{display:inline-flex;align-items:center;gap:8px;background:#22c55e;
+  color:#fff;font-family:'Exo 2',sans-serif;font-size:12px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;padding:9px 22px;
+  text-decoration:none;border-radius:2px;
+  clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);
+  transition:all .2s;box-shadow:0 0 0 rgba(34,197,94,0)}
+.nav-wa:hover{background:#16a34a;box-shadow:0 0 20px rgba(34,197,94,.4)}
+
+/* ─── HERO ─── */
+.hero{position:relative;z-index:1;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:100px 40px 60px;overflow:hidden}
+
+.orb{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0}
+.o1{width:700px;height:700px;background:rgba(0,229,255,.07);top:-200px;left:-200px;
+    animation:oa 14s ease-in-out infinite}
+.o2{width:500px;height:500px;background:rgba(255,109,58,.05);bottom:-150px;right:-150px;
+    animation:oa 18s ease-in-out infinite reverse}
+@keyframes oa{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-50px)}}
+
+/* hexagon deco bg */
+.hexdeco{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;opacity:.035;z-index:0}
+.hexdeco svg{width:800px;height:800px}
+
+.hero-inner{position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:8px;
+  background:var(--cdim);border:1px solid var(--cb);
+  color:var(--c);font-family:'Orbitron',sans-serif;
+  font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+  padding:7px 20px;margin-bottom:28px;
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+  animation:fu .7s .1s both}
+.badge-dot{width:5px;height:5px;background:var(--c);border-radius:50%;
+  box-shadow:0 0 6px var(--c);animation:bk 1.5s infinite}
+@keyframes bk{0%,100%{opacity:1}50%{opacity:.1}}
+
+h1{font-family:'Orbitron',sans-serif;
+  font-size:clamp(36px,7vw,88px);font-weight:900;
+  letter-spacing:1px;text-transform:uppercase;line-height:.95;
+  margin-bottom:22px;animation:fu .7s .2s both}
+h1 .sub{display:block;font-size:.38em;font-weight:400;
+  letter-spacing:7px;color:var(--t3);margin-bottom:10px;
+  font-family:'Exo 2',sans-serif;text-transform:uppercase}
+h1 .accent{color:var(--c);filter:drop-shadow(0 0 30px rgba(0,229,255,.45))}
+
+.hero-p{font-size:16px;color:var(--t2);line-height:1.7;
+  max-width:420px;margin:0 auto 44px;font-weight:300;
+  animation:fu .7s .3s both}
+
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+  animation:fu .7s .4s both}
+.btn-p{display:inline-flex;align-items:center;gap:9px;
+  background:var(--c);color:var(--bg);
+  font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;padding:14px 30px;
+  border:none;cursor:pointer;text-decoration:none;
+  clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);
+  transition:all .2s}
+.btn-p:hover{background:#fff;box-shadow:0 0 36px rgba(0,229,255,.5);transform:translateY(-2px)}
+.btn-s{display:inline-flex;align-items:center;gap:9px;
+  background:transparent;color:var(--t2);
+  font-family:'Orbitron',sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;padding:14px 26px;
+  border:1px solid var(--t3);cursor:pointer;text-decoration:none;
+  clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);
+  transition:all .2s}
+.btn-s:hover{border-color:var(--c);color:var(--c)}
+
+/* scroll hint */
+.scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:var(--t3);font-size:10px;letter-spacing:2px;text-transform:uppercase;z-index:1}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,transparent,var(--c));
+  animation:scrolll 1.8s ease-in-out infinite}
+@keyframes scrolll{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ─── STATS ─── */
+.stats{position:relative;z-index:2;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);
+  background:rgba(4,16,30,.8)}
+.stat{padding:36px 28px;border-right:1px solid var(--bdr);position:relative;overflow:hidden}
+.stat:last-child{border-right:none}
+.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--c),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.stat:hover::before{transform:scaleX(1)}
+.sn{font-family:'Orbitron',sans-serif;font-size:40px;font-weight:700;
+  color:var(--c);line-height:1;letter-spacing:-1px;
+  text-shadow:0 0 20px rgba(0,229,255,.3);margin-bottom:6px}
+.sl{font-size:10px;color:var(--t3);letter-spacing:2px;text-transform:uppercase;line-height:1.55}
+
+/* ─── SECTION COMMON ─── */
+.sec{position:relative;z-index:2}
+.si{max-width:1200px;margin:0 auto;padding:90px 56px}
+.elabel{display:inline-flex;align-items:center;gap:10px;
+  font-family:'Orbitron',sans-serif;font-size:10px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;color:var(--c);margin-bottom:12px}
+.elabel::before{content:'';width:22px;height:1px;background:var(--c)}
+h2.sh{font-family:'Orbitron',sans-serif;
+  font-size:clamp(26px,3.5vw,46px);font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;line-height:1.1;
+  margin-bottom:10px}
+h2.sh em{font-style:normal;color:var(--c)}
+.sp{font-size:14px;color:var(--t2);line-height:1.8;font-weight:300;max-width:480px}
+
+/* ─── SERVICES ─── */
+#svc{background:var(--bg)}
+
+/* Category tabs */
+.ctabs{display:flex;border-bottom:1px solid var(--bdr);margin-bottom:50px;
+  overflow-x:auto;gap:0;scrollbar-width:none}
+.ctabs::-webkit-scrollbar{display:none}
+.ctab{font-family:'Orbitron',sans-serif;font-size:10px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;color:var(--t3);
+  padding:14px 24px;border:none;background:transparent;cursor:pointer;
+  white-space:nowrap;border-bottom:2px solid transparent;transition:all .25s;
+  display:flex;align-items:center;gap:8px}
+.ctab:hover{color:var(--t2)}
+.ctab.on{color:var(--c);border-bottom-color:var(--c)}
+.ctab-count{font-size:9px;background:var(--cdim);border:1px solid var(--cb);
+  color:var(--c);padding:1px 7px;border-radius:1px;font-family:'Exo 2',sans-serif}
+
+.cpanel{display:none}
+.cpanel.on{display:block;animation:fu .35s ease}
+
+/* Service grid */
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+.sc{background:var(--surf);border:1px solid var(--bdr);
+  overflow:hidden;cursor:pointer;position:relative;
+  transition:border-color .25s,transform .25s,background .25s}
+.sc:hover{border-color:rgba(0,229,255,.4);background:var(--surf2);transform:translateY(-3px)}
+
+/* image */
+.sci{height:154px;position:relative;overflow:hidden;background:var(--bg2);
+  display:flex;align-items:center;justify-content:center}
+.sci svg{position:absolute;inset:0;width:100%;height:100%}
+.sci-glow{position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 50%,rgba(0,229,255,.09),transparent 65%);
+  opacity:0;transition:opacity .3s}
+.sc:hover .sci-glow{opacity:1}
+
+/* body */
+.scb{padding:20px 22px 26px}
+.sc-badge{font-family:'Orbitron',sans-serif;font-size:8px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;color:var(--c);
+  background:var(--cdim);border:1px solid var(--cb);
+  padding:2px 9px;display:inline-block;margin-bottom:9px}
+.sc-badge.free{color:var(--gr);background:rgba(0,230,118,.07);border-color:rgba(0,230,118,.2)}
+.sc-badge.star{color:var(--yl);background:rgba(255,214,0,.07);border-color:rgba(255,214,0,.2)}
+.sc-name{font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;
+  letter-spacing:.3px;text-transform:uppercase;color:var(--t);
+  line-height:1.25;margin-bottom:7px}
+.sc-desc{font-size:12px;color:var(--t2);line-height:1.7;font-weight:300}
+.sc-arrow{position:absolute;bottom:18px;right:18px;
+  width:26px;height:26px;border:1px solid var(--cb);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--c);font-size:13px;
+  opacity:0;transform:translateX(-5px);transition:all .25s}
+.sc:hover .sc-arrow{opacity:1;transform:translateX(0)}
+
+/* ai chip */
+.sc-chip{position:absolute;top:10px;right:10px;z-index:2;
+  font-family:'Orbitron',sans-serif;font-size:8px;font-weight:700;
+  letter-spacing:1.5px;color:var(--c);
+  background:rgba(2,8,16,.7);border:1px solid var(--cb);padding:2px 8px;
+  backdrop-filter:blur(4px)}
+.sc-chip.free{color:var(--gr);border-color:rgba(0,230,118,.25)}
+.sc-chip.star{color:var(--yl);border-color:rgba(255,214,0,.25)}
+
+/* ─── WHY ─── */
+#why{background:var(--bg2);border-top:1px solid var(--bdr)}
+#why .si{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.why-list{display:flex;flex-direction:column;gap:22px;margin-top:32px}
+.wi{display:flex;gap:16px;align-items:flex-start}
+.wi-ico{width:40px;height:40px;flex-shrink:0;background:var(--cdim);
+  border:1px solid var(--cb);display:flex;align-items:center;justify-content:center;
+  font-size:18px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.wi-t strong{display:block;font-size:14px;font-weight:600;color:var(--t);margin-bottom:3px}
+.wi-t span{font-size:12px;color:var(--t2);line-height:1.65;font-weight:300}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kpi{background:var(--surf);border:1px solid var(--bdr);padding:26px 22px;
+  position:relative;overflow:hidden;transition:border-color .3s}
+.kpi:hover{border-color:rgba(0,229,255,.3)}
+.kpi::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,var(--c),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.kpi:hover::after{transform:scaleX(1)}
+.kv{font-family:'Orbitron',sans-serif;font-size:34px;font-weight:700;
+  color:var(--c);line-height:1;text-shadow:0 0 16px rgba(0,229,255,.28);margin-bottom:5px}
+.kl{font-size:11px;color:var(--t2);line-height:1.5;font-weight:300}
+
+/* ─── HARGA ─── */
+#harga{background:var(--bg)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:50px}
+.pc{background:var(--surf);border:1px solid var(--bdr);padding:38px 30px;
+  position:relative;overflow:hidden;transition:transform .2s,border-color .3s;
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 100%)}
+.pc:hover{transform:translateY(-4px);border-color:rgba(0,229,255,.3)}
+.pc.feat{border-color:rgba(0,229,255,.32)}
+.pc.feat::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at top,rgba(0,229,255,.05),transparent 60%);pointer-events:none}
+.pc-rib{position:absolute;top:14px;right:0;background:var(--c);color:var(--bg);
+  font-family:'Orbitron',sans-serif;font-size:8px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;padding:4px 16px 4px 12px;
+  clip-path:polygon(0 0,100% 0,100% 100%,8px 100%)}
+.pc-tier{font-family:'Orbitron',sans-serif;font-size:9px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;color:var(--c);margin-bottom:7px}
+.pc-name{font-family:'Orbitron',sans-serif;font-size:19px;font-weight:700;
+  text-transform:uppercase;color:var(--t);margin-bottom:5px}
+.pc-tag{font-size:11px;color:var(--t2);margin-bottom:20px;line-height:1.5;font-weight:300}
+.pc-price{font-family:'Orbitron',sans-serif;font-size:30px;font-weight:700;
+  color:var(--c);line-height:1;text-shadow:0 0 16px rgba(0,229,255,.28);margin-bottom:4px}
+.pc-per{font-size:10px;color:var(--t3);letter-spacing:1px;margin-bottom:20px}
+.pc-div{height:1px;background:var(--bdr);margin-bottom:18px}
+.pcf{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.pcf li{font-size:12px;color:var(--t2);display:flex;align-items:flex-start;
+  gap:8px;line-height:1.5;font-weight:300}
+.pcf li::before{content:'→';color:var(--c);flex-shrink:0;font-size:10px;margin-top:2px}
+.bpc{display:block;width:100%;padding:12px;
+  font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;
+  text-decoration:none;text-align:center;
+  clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);transition:all .2s}
+.bg{background:transparent;color:var(--t3);border:1px solid var(--bdr)}
+.bg:hover{border-color:var(--c);color:var(--c)}
+.bc{background:var(--c);color:var(--bg)}
+.bc:hover{background:#fff;box-shadow:0 0 20px rgba(0,229,255,.4)}
+
+/* ─── TESTI ─── */
+#testi{background:var(--bg2);border-top:1px solid var(--bdr)}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--bdr);margin-top:48px}
+.tc{background:var(--bg2);padding:30px 26px;position:relative;transition:background .2s}
+.tc:hover{background:var(--surf)}
+.tc-b{position:absolute;top:16px;right:16px;font-family:'Orbitron',sans-serif;
+  font-size:8px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--c);background:var(--cdim);border:1px solid var(--cb);padding:2px 8px}
+.tc-s{color:var(--c);font-size:12px;letter-spacing:3px;margin-bottom:12px;
+  text-shadow:0 0 6px rgba(0,229,255,.35)}
+.tc-q{font-size:13px;color:var(--t2);line-height:1.78;margin-bottom:18px;
+  font-weight:300;font-style:italic}
+.tc-n{font-size:13px;font-weight:600;color:var(--t)}
+.tc-r{font-size:11px;color:var(--t3);margin-top:2px}
+
+/* ─── FORM ─── */
+#form{background:var(--bg);border-top:1px solid var(--bdr)}
+#form .si{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:start}
+.cinfo{display:flex;flex-direction:column;gap:16px;margin-top:32px}
+.crow{display:flex;gap:12px;align-items:center}
+.cico{width:40px;height:40px;flex-shrink:0;background:var(--cdim);
+  border:1px solid var(--cb);display:flex;align-items:center;justify-content:center;font-size:17px}
+.clbl{font-size:9px;color:var(--t3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px}
+.cval{font-size:13px;font-weight:600;color:var(--t)}
+.fbox{background:var(--surf);border:1px solid var(--bdr);padding:36px 32px;
+  position:relative;
+  clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
+.fbox::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at top right,rgba(0,229,255,.04),transparent 55%);pointer-events:none}
+.ft{font-family:'Orbitron',sans-serif;font-size:18px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;color:var(--t);margin-bottom:4px}
+.fs{font-size:11px;color:var(--t3);margin-bottom:22px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+label{font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--t3)}
+input,select,textarea{font-family:'Exo 2',sans-serif;font-size:13px;font-weight:300;
+  color:var(--t);background:var(--bg2);border:1px solid var(--bdr);
+  padding:9px 12px;outline:none;width:100%;border-radius:0;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--c);box-shadow:0 0 0 2px rgba(0,229,255,.06)}
+select option{background:var(--surf)}
+textarea{resize:vertical;min-height:76px}
+.bsend{width:100%;padding:13px;background:#22c55e;color:#fff;
+  font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:4px;transition:all .2s;text-decoration:none}
+.bsend:hover{background:#16a34a;box-shadow:0 0 20px rgba(34,197,94,.3);transform:translateY(-2px)}
+
+/* ─── FOOTER ─── */
+footer{position:relative;z-index:2;background:var(--bg);border-top:1px solid var(--bdr)}
+.ftop{max-width:1200px;margin:0 auto;padding:52px 56px 36px;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;
+  border-bottom:1px solid var(--bdr)}
+.flogo{font-family:'Orbitron',sans-serif;font-size:17px;font-weight:700;
+  letter-spacing:3px;color:var(--t);text-decoration:none}
+.flogo em{font-style:normal;color:var(--c)}
+.ftag{font-size:11px;color:var(--t3);margin-top:10px;line-height:1.65;
+  max-width:190px;font-weight:300}
+.fcol h4{font-family:'Orbitron',sans-serif;font-size:9px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;color:var(--c);margin-bottom:14px}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.fcol a{font-size:11px;color:var(--t3);text-decoration:none;
+  font-weight:300;transition:color .2s}
+.fcol a:hover{color:var(--t)}
+.fbot{max-width:1200px;margin:0 auto;padding:18px 56px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.fcp{font-size:10px;color:var(--t3)}
+.fbadge{font-family:'Orbitron',sans-serif;font-size:9px;font-weight:600;
+  letter-spacing:2px;color:var(--c);display:flex;align-items:center;gap:7px}
+.fdot{width:5px;height:5px;background:var(--c);border-radius:50%;
+  box-shadow:0 0 6px var(--c);animation:bk 1.5s infinite}
+
+/* ─── WA FLOAT ─── */
+.waf{position:fixed;bottom:26px;right:26px;z-index:300;
+  display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.wab{background:var(--surf);border:1px solid var(--bdr);
+  padding:7px 13px;font-size:11px;font-weight:600;color:var(--t);
+  white-space:nowrap;transition:opacity .5s;
+  clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 100%);
+  animation:fl 3s ease-in-out infinite}
+.wabtn{width:50px;height:50px;background:#22c55e;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;text-decoration:none;
+  box-shadow:0 0 18px rgba(34,197,94,.4);transition:transform .2s,box-shadow .2s;
+  animation:pw 2.5s ease-in-out infinite}
+.wabtn:hover{transform:scale(1.1);box-shadow:0 0 28px rgba(34,197,94,.6)}
+.wabtn svg{width:22px;height:22px;fill:white}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pw{0%,100%{box-shadow:0 0 18px rgba(34,197,94,.4)}50%{box-shadow:0 0 28px rgba(34,197,94,.6)}}
+
+/* ─── ANIMATIONS ─── */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .65s,transform .65s}
+.rv.in{opacity:1;transform:translateY(0)}
+@keyframes fu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── MOBILE ─── */
+@media(max-width:960px){
+  nav{padding:0 18px}.nl{display:none}
+  .hero{padding:90px 20px 60px}
+  .stats{grid-template-columns:1fr 1fr}.stat{border-bottom:1px solid var(--bdr)}
+  .si{padding:56px 20px}
+  .sgrid{grid-template-columns:1fr 1fr}
+  #why .si{grid-template-columns:1fr;gap:40px}
+  .pgrid{grid-template-columns:1fr}
+  .tgrid{grid-template-columns:1fr}
+  #form .si{grid-template-columns:1fr;gap:36px}
+  .fr{grid-template-columns:1fr}
+  .ftop{grid-template-columns:1fr 1fr;padding:36px 20px 28px}
+  .fbot{padding:14px 20px}
+  .sgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Voltis<em>AI</em></a>
+  <div class="nav-r">
+    <a href="#svc" class="nl">Layanan</a>
+    <a href="#harga" class="nl">Harga</a>
+    <a href="tools.html" class="nl">AI Tools</a>
+    <a href="https://wa.me/6285260409720?text=Halo%20VoltisAI" target="_blank" class="nav-wa">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Konsultasi Gratis
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="hexdeco"><svg viewBox="0 0 800 800"><polygon points="400,40 750,220 750,580 400,760 50,580 50,220" fill="none" stroke="rgba(0,229,255,1)" stroke-width="1.5"/><polygon points="400,100 690,255 690,545 400,700 110,545 110,255" fill="none" stroke="rgba(0,229,255,1)" stroke-width=".7"/><polygon points="400,160 630,290 630,510 400,640 170,510 170,290" fill="none" stroke="rgba(0,229,255,1)" stroke-width=".4"/></svg></div>
+
+  <div class="hero-inner">
+    <div class="badge"><span class="badge-dot"></span>Pertama di Indonesia</div>
+    <h1>
+      <span class="sub">Platform Konsultasi</span>
+      Kelistrikan<br><span class="accent">Berbasis AI</span>
+    </h1>
+    <p class="hero-p">Audit energi, PLTS, EV Charging, hemat tagihan — selesai dalam menit, bukan hari.</p>
+    <div class="hero-btns">
+      <a href="#svc" class="btn-p">Lihat Layanan ↓</a>
+      <a href="tools.html" class="btn-s">⚡ Coba AI Tools Gratis</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div></div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat rv"><div class="sn">17</div><div class="sl">Total Layanan<br>& AI Tools</div></div>
+  <div class="stat rv"><div class="sn">10×</div><div class="sl">Lebih Cepat dari<br>Konsultasi Manual</div></div>
+  <div class="stat rv"><div class="sn">40%</div><div class="sl">Rata-rata Hemat<br>Energi Klien</div></div>
+  <div class="stat rv"><div class="sn">24/7</div><div class="sl">AI Tools Aktif<br>Kapan Saja</div></div>
+</div>
+
+<!-- LAYANAN -->
+<section class="sec" id="svc">
+  <div class="si">
+    <div class="rv">
+      <div class="elabel">Layanan Kami</div>
+      <h2 class="sh">4 Kategori,<br><em>17 Solusi</em></h2>
+      <p class="sp">Dari perencanaan instalasi hingga hemat tagihan — semua dalam satu platform.</p>
+    </div>
+
+    <!-- TABS -->
+    <div class="ctabs rv" style="transition-delay:.1s;margin-top:40px">
+      <button class="ctab on" onclick="cat(0)">⚡ Instalasi & Perencanaan<span class="ctab-count">6</span></button>
+      <button class="ctab" onclick="cat(1)">☀️ Energi Terbarukan & Backup<span class="ctab-count">4</span></button>
+      <button class="ctab" onclick="cat(2)">💡 Hemat Energi<span class="ctab-count">3</span></button>
+      <button class="ctab" onclick="cat(3)">🤖 AI Tools Gratis<span class="ctab-count">4</span></button>
+    </div>
+
+    <!-- CAT 0: Instalasi -->
+    <div class="cpanel on" id="cp0">
+      <div class="sgrid">
+
+        <div class="sc rv" onclick="wa('Pasang%20Baru%20%26%20Perubahan%20Daya')">
+          <div class="sc-chip">AI Engine</div>
+          <div class="sci">
+            <svg viewBox="0 0 380 154" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="154" fill="#04101e"/>
+              <rect x="145" y="28" width="90" height="98" rx="3" fill="none" stroke="rgba(0,229,255,.3)" stroke-width="1.5"/>
+              <rect x="155" y="38" width="70" height="42" rx="2" fill="rgba(0,229,255,.07)"/>
+              <text x="190" y="62" text-anchor="middle" font-family="monospace" font-size="18" fill="#00e5ff" letter-spacing="2">2200</text>
+              <text x="190" y="75" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(0,229,255,.4)">VA</text>
+              <circle cx="190" cy="106" r="16" fill="none" stroke="rgba(0,229,255,.2)" stroke-width="1.5"/>
+              <circle cx="190" cy="106" r="10" fill="none" stroke="rgba(0,229,255,.5)" stroke-width="1.5" stroke-dasharray="38 24"/>
+              <line x1="190" y1="96" x2="190" y2="102" stroke="#00e5ff" stroke-width="2"/>
+              <line x1="50" y1="77" x2="145" y2="77" stroke="rgba(0,229,255,.35)" stroke-width="2"/>
+              <line x1="235" y1="77" x2="330" y2="77" stroke="rgba(0,229,255,.35)" stroke-width="2"/>
+              <rect x="30" y="62" width="20" height="30" rx="2" fill="none" stroke="rgba(0,229,255,.3)" stroke-width="1"/>
+              <text x="40" y="120" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.3)">PLN</text>
+              <rect x="330" y="62" width="20" height="30" rx="2" fill="none" stroke="rgba(0,229,255,.3)" stroke-width="1"/>
+              <text x="340" y="120" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.3)">LOAD</text>
+              <ellipse cx="190" cy="77" rx="90" ry="50" fill="rgba(0,229,255,.03)"/>
+              <line x1="0" y1="50" x2="380" y2="50" stroke="rgba(0,229,255,.04)" stroke-width=".5"/>
+              <line x1="0" y1="100" x2="380" y2="100" stroke="rgba(0,229,255,.04)" stroke-width=".5"/>
+            </svg>
+            <div class="sci-glow"></div>
+          </div>
+          <div class="scb">
+            <div class="sc-badge">Instalasi</div>
+            <div class="sc-name">Pasang Baru & Perubahan Daya</div>
+            <div class="sc-desc">Analisis kebutuhan daya, estimasi biaya PLN, dan rekomendasi golongan tarif optimal.</div>
+          </div>
+          <div class="sc-arrow">→</div>
+        </div>
+
+        <div class="sc rv" style="transition-delay:.05s" onclick="wa('Konsultasi%20Kapasitas%20Trafo')">
+          <div class="sc-chip">AI Engine</div>
+          <div class="sci">
+            <svg viewBox="0 0 380 154" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="154" fill="#04101e"/>
+              <circle cx="152" cy="77" r="38" fill="none" stroke="rgba(0,229,255,.3)" stroke-width="1.5"/>
+              <circle cx="228" cy="77" r="38" fill="none" stroke="rgba(0,229,255,.3)" stroke-width="1.5"/>
+              <path d="M116,64 Q128,56 140,64 Q152,72 164,64" fill="none" stroke="rgba(0,229,255,.55)" stroke-width="1.5"/>
+              <path d="M116,77 Q128,69 140,77 Q152,85 164,77" fill="none" stroke="rgba(0,229,255,.55)" stroke-width="1.5"/>
+              <path d="M116,90 Q128,82 140,90 Q152,98 164,90" fill="none" stroke="rgba(0,229,255,.55)" stroke-width="1.5"/>
+              <path d="M216,64 Q228,56 240,64 Q252,72 264,64" fill="none" stroke="rgba(0,229,255,.55)" stroke-width="1.5"/>
+              <path d="M216,77 Q228,69 240,77 Q252,85 264,77" fill="none" stroke="rgba(0,229,255,.55)" stroke-width="1.5"/>
+              <path d="M216,90 Q228,82 240,90 Q252,98 264,90" fill="none" stroke="rgba(0,229,255,.55)" stroke-width="1.5"/>
+              <line x1="30" y1="77" x2="114" y2="77" stroke="rgba(0,229,255,.4)" stroke-width="2"/>
+              <line x1="266" y1="77" x2="350" y2="77" stroke="rgba(0,229,255,.4)" stroke-width="2"/>
+              <text x="62" y="65" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(0,229,255,.4)">HV</text>
+              <text x="318" y="65" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(0,229,255,.4)">LV</text>
+              <rect x="140" y="130" width="100" height="8" rx="4" fill="rgba(0,229,255,.1)"/>
+              <rect x="140" y="130" width="72" height="8" rx="4" fill="rgba(0,229,255,.5)"/>
+              <text x="190" y="148" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.35)">LOAD 72%</text>
+              <ellipse cx="190" cy="77" rx="90" ry="50" fill="rgba(0,229,255,.02)"/>
+            </svg>
+            <div class="sci-glow"></div>
+          </div>
+          <div class="scb">
+            <div class="sc-badge">Daya</div>
+            <div class="sc-name">Konsultasi Kapasitas Trafo</div>
+            <div class="sc-desc">Hitung beban, demand factor, loading trafo, dan evaluasi margin keamanan sistem.</div>
+          </div>
+          <div class="sc-arrow">→</div>
+        </div>
+
+        <div class="sc rv" style="transition-delay:.1s" onclick="wa('Penyusunan%20Review%20SLD')">
+          <div class="sc-chip">AI Engine</div>
+          <div class="sci">
+            <svg viewBox="0 0 380 154" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="154" fill="#04101e"/>
+              <line x1="50" y1="48" x2="330" y2="48" stroke="rgba(0,229,255,.55)" stroke-width="2.5"/>
+              <line x1="75" y1="18" x2="75" y2="48" stroke="rgba(0,229,255,.45)" stroke-width="2"/>
+              <rect x="67" y="22" width="16" height="10" fill="none" stroke="rgba(0,229,255,.4)" stroke-width="1"/>
+              <text x="75" y="15" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.4)">PLN</text>
+              <line x1="135" y1="48" x2="135" y2="88" stroke="rgba(0,229,255,.35)" stroke-width="1.5"/>
+              <rect x="127" y="53" width="16" height="10" fill="none" stroke="rgba(0,229,255,.3)" stroke-width="1"/>
+              <rect x="120" y="84" width="30" height="20" rx="1" fill="rgba(0,229,255,.07)" stroke="rgba(0,229,255,.3)" stroke-width="1"/>
+              <text x="135" y="98" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(0,229,255,.5)">AC</text>
+              <line x1="190" y1="48" x2="190" y2="88" stroke="rgba(0,229,255,.35)" stroke-width="1.5"/>
+              <rect x="182" y="53" width="16" height="10" fill="none" stroke="rgba(0,229,255,.3)" stroke-width="1"/>
+              <rect x="175" y="84" width="30" height="20" rx="1" fill="rgba(0,229,255,.07)" stroke="rgba(0,229,255,.3)" stroke-width="1"/>
+              <text x="190" y="98" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(0,229,255,.5)">LT</text>
+              <line x1="245" y1="48" x2="245" y2="88" stroke="rgba(0,229,255,.35)" stroke-width="1.5"/>
+              <rect x="237" y="53" width="16" height="10" fill="none" stroke="rgba(0,229,255,.3)" stroke-width="1"/>
+              <rect x="230" y="84" width="30" height="20" rx="1" fill="rgba(0,229,255,.07)" stroke="rgba(0,229,255,.3)" stroke-width="1"/>
+              <text x="245" y="98" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(0,229,255,.5)">PWR</text>
+              <line x1="305" y1="48" x2="305" y2="88" stroke="rgba(0,229,255,.35)" stroke-width="1.5"/>
+              <rect x="297" y="53" width="16" height="10" fill="none" stroke="rgba(255,109,58,.3)" stroke-width="1"/>
+              <rect x="290" y="84" width="30" height="20" rx="1" fill="rgba(255,109,58,.07)" stroke="rgba(255,109,58,.3)" stroke-width="1"/>
+              <text x="305" y="98" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(255,109,58,.6)">AHU</text>
+              <text x="190" y="130" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(0,229,255,.25)">SINGLE LINE DIAGRAM — LV SYSTEM</text>
+            </svg>
+            <div class="sci-glow"></div>
+          </div>
+          <div class="scb">
+            <div class="sc-badge">Teknis</div>
+            <div class="sc-name">Penyusunan & Review SLD</div>
+            <div class="sc-desc">Buat atau review Single Line Diagram LV/MV dengan evaluasi sistem proteksi otomatis.</div>
+          </div>
+          <div class="sc-arrow">→</div>
+        </div>
+
+        <div class="sc rv" style="transition-delay:.15s" onclick="wa('Desain%20Kelistrikan%20UMKM')">
+          <div class="sc-chip">AI Engine</div>
+          <div class="sci">
+            <svg viewBox="0 0 380 154" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="154" fill="#04101e"/>
+              <rect x="60" y="60" width="260" height="80" rx="2" fill="rgba(0,229,255,.04)" stroke="rgba(0,229,255,.2)" stroke-width="1.5"/>
+              <polyline points="50,60 120,20 260,20 310,60" fill="none" stroke="rgba(0,229,255,.2)" stroke-width="1.5"/>
+              <rect x="90" y="75" width="40" height="65" rx="1" fill="rgba(0,229,255,.06)" stroke="rgba(0,229,255,.2)" stroke-width="1"/>
+              <text x="110" y="117" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.4)">M1</text>
+              <rect x="145" y="85" width="40" height="55" rx="1" fill="rgba(0,229,255,.06)" stroke="rgba(0,229,255,.2)" stroke-width="1"/>
+              <text x="165" y="129" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.4)">M2</text>
+              <rect x="200" y="78" width="40" height="62" rx="1" fill="rgba(255,109,58,.05)" stroke="rgba(255,109,58,.2)" stroke-width="1"/>
+              <text x="220" y="129" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(255,109,58,.4)">BOROS</text>
+              <rect x="255" y="88" width="40" height="52" rx="1" fill="rgba(0,229,255,.06)" stroke="rgba(0,229,255,.2)" stroke-width="1"/>
+              <text x="275" y="129" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.4)">M4</text>
+              <text x="155" y="15" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(0,229,255,.3)" letter-spacing="2">DESAIN KELISTRIKAN UMKM</text>
+              <rect x="100" y="40" width="60" height="12" rx="6" fill="rgba(0,229,255,.1)"/>
+              <rect x="100" y="40" width="42" height="12" rx="6" fill="rgba(0,229,255,.4)"/>
+              <text x="235" y="51" font-family="monospace" font-size="7" fill="rgba(0,229,255,.4)">LOAD 70%</text>
+            </svg>
+            <div class="sci-glow"></div>
+          </div>
+          <div class="scb">
+            <div class="sc-badge">UMKM</div>
+            <div class="sc-name">Desain Kelistrikan UMKM</div>
+            <div class="sc-desc">Hitung kebutuhan daya mesin UMKM, desain panel distribusi, dan optimasi kapasitas.</div>
+          </div>
+          <div class="sc-arrow">→</div>
+        </div>
+
+        <div class="sc rv" style="transition-delay:.2s" onclick="wa('Commissioning%20%26%20Technical%20Advisory')">
+          <div class="sc-chip">AI Engine</div>
+          <div class="sci">
+            <svg viewBox="0 0 380 154" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="154" fill="#04101e"/>
+              <rect x="120" y="18" width="140" height="118" rx="2" fill="none" stroke="rgba(0,229,255,.22)" stroke-width="1.5"/>
+              <rect x="120" y="18" width="140" height="18" rx="2" fill="rgba(0,229,255,.06)"/>
+              <text x="190" y="30" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(0,229,255,.55)" letter-spacing="1">COMMISSIONING</text>
+              <rect x="132" y="44" width="11" height="11" rx="1" fill="none" stroke="rgba(0,229,255,.3)" stroke-width="1"/>
+              <text x="138" y="53" text-anchor="middle" font-size="10" fill="#00e676">✓</text>
+              <line x1="150" y1="49" x2="248" y2="49" stroke="rgba(0,229,255,.18)" stroke-width="1"/>
+              <rect x="132" y="62" width="11" height="11" rx="1" fill="none" stroke="rgba(0,229,255,.3)" stroke-width="1"/>
+              <text x="138" y="71" text-anchor="middle" font-size="10" fill="#00e676">✓</text>
+              <line x1="150" y1="67" x2="240" y2="67" stroke="rgba(0,229,255,.18)" stroke-width="1"/>
+              <rect x="132" y="80" width="11" height="11" rx="1" fill="none" stroke="rgba(0,229,255,.3)" stroke-width="1"/>
+              <text x="138" y="89" text-anchor="middle" font-size="10" fill="#ffd600">○</text>
+              <line x1="150" y1="85" x2="245" y2="85" stroke="rgba(0,229,255,.18)" stroke-width="1"/>
+              <rect x="132" y="98" width="11" height="11" rx="1" fill="none" stroke="rgba(0,229,255,.2)" stroke-width="1"/>
+              <line x1="150" y1="103" x2="234" y2="103" stroke="rgba(0,229,255,.12)" stroke-width="1"/>
+              <rect x="132" y="116" width="11" height="11" rx="1" fill="none" stroke="rgba(0,229,255,.2)" stroke-width="1"/>
+              <line x1="150" y1="121" x2="242" y2="121" stroke="rgba(0,229,255,.12)" stroke-width="1"/>
+              <rect x="132" y="131" width="116" height="4" rx="2" fill="rgba(0,229,255,.1)"/>
+              <rect x="132" y="131" width="58" height="4" rx="2" fill="rgba(0,229,255,.5)"/>
+              <text x="258" y="135" font-family="monospace" font-size="7" fill="rgba(0,229,255,.4)">50%</text>
+              <ellipse cx="190" cy="80" rx="130" ry="60" fill="rgba(0,229,255,.02)"/>
+            </svg>
+            <div class="sci-glow"></div>
+          </div>
+          <div class="scb">
+            <div class="sc-badge">Advisory</div>
+            <div class="sc-name">Commissioning & Technical Advisory</div>
+            <div class="sc-desc">Pendampingan teknis sebelum energize, verifikasi sistem, checklist digital otomatis.</div>
+          </div>
+          <div class="sc-arrow">→</div>
+        </div>
+
+        <div class="sc rv" style="transition-delay:.25s" onclick="wa('Studi%20Kelayakan%20Load%20Growth')">
+          <div class="sc-chip">AI Engine</div>
+          <div class="sci">
+            <svg viewBox="0 0 380 154" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="154" fill="#04101e"/>
+              <line x1="50" y1="128" x2="340" y2="128" stroke="rgba(0,229,255,.18)" stroke-width="1"/>
+              <line x1="50" y1="128" x2="50" y2="24" stroke="rgba(0,229,255,.18)" stroke-width="1"/>
+              <line x1="50" y1="102" x2="340" y2="102" stroke="rgba(0,229,255,.05)" stroke-width=".5"/>
+              <line x1="50" y1="76" x2="340" y2="76" stroke="rgba(0,229,255,.05)" stroke-width=".5"/>
+              <line x1="50" y1="50" x2="340" y2="50" stroke="rgba(0,229,255,.05)" stroke-width=".5"/>
+              <polyline points="50,118 100,112 155,104 210,92 265,72 320,46"
+                fill="none" stroke="#00e5ff" stroke-width="2.5" stroke-linecap="round"/>
+              <polygon points="50,118 100,112 155,104 210,92 265,72 320,46 320,128 50,128"
+                fill="rgba(0,229,255,.06)"/>
+              <circle cx="100" cy="112" r="3.5" fill="#00e5ff"/>
+              <circle cx="210" cy="92" r="3.5" fill="#00e5ff"/>
+              <circle cx="320" cy="46" r="5" fill="#00e5ff" filter="drop-shadow(0 0 5px #00e5ff)"/>
+              <text x="80" y="142" font-family="monospace" font-size="7" fill="rgba(0,229,255,.28)">2024</text>
+              <text x="188" y="142" font-family="monospace" font-size="7" fill="rgba(0,229,255,.28)">2026</text>
+              <text x="295" y="142" font-family="monospace" font-size="7" fill="rgba(0,229,255,.28)">2028</text>
+              <text x="300" y="40" font-family="monospace" font-size="9" fill="#00e676">+68%</text>
+            </svg>
+            <div class="sci-glow"></div>
+          </div>
+          <div class="scb">
+            <div class="sc-badge">Studi</div>
+            <div class="sc-name">Studi Kelayakan & Load Growth</div>
+            <div class="sc-desc">Proyeksi pertumbuhan beban 3–5 tahun dan rekomendasi tahapan upgrade sistem.</div>
+          </div>
+          <div class="sc-arrow">→</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CAT 1: Energi Terbarukan -->
+    <div class="cpanel" id="cp1">
+      <div class="sgrid">
+
+        <div class="sc rv" onclick="wa('PLTS%20Solar%20Panel')">
+          <div class="sc-chip">AI Engine</div>
+          <div class="sci">
+            <svg viewBox="0 0 380 154" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="154" fill="#04101e"/>
+              <!-- Sun -->
+              <circle cx="310" cy="36" r="22" fill="rgba(255,214,0,.08)" stroke="rgba(255,214,0,.4)" stroke-width="1.5"/>
+              <circle cx="310" cy="36" r="13" fill="rgba(255,214,0,.15)"/>
+              <line x1="310" y1="6" x2="310" y2="11" stroke="rgba(255,214,0,.4)" stroke-width="1.5"/>
+              <line x1="310" y1="61" x2="310" y2="66" stroke="rgba(255,214,0,.4)" stroke-width="1.5"/>
+              <line x1="280" y1="36" x2="285" y2="36" stroke="rgba(255,214,0,.4)" stroke-width="1.5"/>
+              <line x1="335" y1="36" x2="340" y2="36" stroke="rgba(255,214,0,.4)" stroke-width="1.5"/>
+              <line x1="289" y1="15" x2="293" y2="19" stroke="rgba(255,214,0,.3)" stroke-width="1.5"/>
+              <line x1="327" y1="53" x2="331" y2="57" stroke="rgba(255,214,0,.3)" stroke-width="1.5"/>
+              <!-- PV panels 2x2 -->
+              <rect x="30" y="28" width="56" height="40" rx="2" fill="rgba(0,229,255,.06)" stroke="rgba(0,229,255,.3)" stroke-width="1"/>
+              <line x1="49" y1="28" x2="49" y2="68" stroke="rgba(0,229,255,.18)" stroke-width=".8"/>
+              <line x1="67" y1="28" x2="67" y2="68" stroke="rgba(0,229,255,.18)" stroke-width=".8"/>
+              <line x1="30" y1="42" x2="86" y2="42" stroke="rgba(0,229,255,.18)" stroke-width=".8"/>
+              <line x1="30" y1="55" x2="86" y2="55" stroke="rgba(0,229,255,.18)" stroke-width=".8"/>
+
+              <rect x="94" y="28" width="56" height="40" rx="2" fill="rgba(0,229,255,.06)" stroke="rgba(0,229,255,.3)" stroke-width="1"/>
+              <line x1="113" y1="28" x2="113" y2="68" stroke="rgba(0,229,255,.18)" stroke-width=".8"/>
+              <line x1="131" y1="28" x2="131" y2="68" stroke="rgba(0,229,255,.18)" stroke-width=".8"/>
+              <line x1="94" y1="42" x2="150" y2="42" stroke="rgba(0,229,255,.18)" stroke-width=".8"/>
+              <line x1="94" y1="55" x2="150" y2="55" stroke="rgba(0,229,255,.18)" stroke-width=".8"/>
+
+              <rect x="30" y="76" width="56" height="40" rx="2" fill="rgba(0,229,255,.06)" stroke="rgba(0,229,255,.3)" stroke-width="1"/>
+              <line x1="49" y1="76" x2="49" y2="116" stroke="rgba(0,229,255,.18)" stroke-width=".8"/>
+              <line x1="67" y1="76" x2="67" y2="116" stroke="rgba(0,229,255,.18)" stroke-width=".8"/>
+              <line x1="30" y1="90" x2="86" y2="90" stroke="rgba(0,229,255,.18)" stroke-width=".8"/>
+              <line x1="30" y1="103" x2="86" y2="103" stroke="rgba(0,229,255,.18)" stroke-width=".8"/>
+
+              <rect x="94" y="76" width="56" height="40" rx="2" fill="rgba(0,229,255,.06)" stroke="rgba(0,229,255,.3)" stroke-width="1"/>
+              <line x1="113" y1="76" x2="113" y2="116" stroke="rgba(0,229,255,.18)" stroke-width=".8"/>
+              <line x1="131" y1="76" x2="131" y2="116" stroke="rgba(0,229,255,.18)" stroke-width=".8"/>
+              <line x1="94" y1="90" x2="150" y2="90" stroke="rgba(0,229,255,.18)" stroke-width=".8"/>
+              <line x1="94" y1="103" x2="150" y2="103" stroke="rgba(0,229,255,.18)" stroke-width=".8"/>
+
+              <!-- Inverter -->
+              <rect x="188" y="88" width="52" height="40" rx="2" fill="rgba(0,229,255,.05)" stroke="rgba(0,229,255,.3)" stroke-width="1"/>
+              <text x="214" y="105" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.5)">INVERTER</text>
+              <text x="214" y="119" text-anchor="middle" font-family="monospace" font-size="11" fill="rgba(0,229,255,.7)">~</text>
+              <!-- wiring -->
+              <line x1="150" y1="95" x2="188" y2="108" stroke="rgba(0,229,255,.25)" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <line x1="240" y1="108" x2="270" y2="108" stroke="rgba(0,229,255,.3)" stroke-width="1.5"/>
+              <!-- kWh box -->
+              <rect x="268" y="94" width="72" height="28" rx="2" fill="rgba(0,229,255,.05)" stroke="rgba(0,229,255,.22)" stroke-width="1"/>
+              <text x="304" y="105" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(0,229,255,.5)">1.430 kWh</text>
+              <text x="304" y="116" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.3)">/bulan</text>
+              <!-- ROI -->
+              <rect x="268" y="128" width="72" height="16" rx="2" fill="rgba(0,230,118,.06)" stroke="rgba(0,230,118,.2)" stroke-width="1"/>
+              <text x="304" y="139" text-anchor="middle" font-family="monospace" font-size="8" fill="#00e676">ROI 4.2 thn</text>
+            </svg>
+            <div class="sci-glow"></div>
+          </div>
+          <div class="scb">
+            <div class="sc-badge">Energi Surya</div>
+            <div class="sc-name">PLTS Atap & Ground Mount</div>
+            <div class="sc-desc">Simulasi solar, kapasitas PV optimal, estimasi produksi kWh, ROI, dan payback period.</div>
+          </div>
+          <div class="sc-arrow">→</div>
+        </div>
+
+        <div class="sc rv" style="transition-delay:.05s" onclick="wa('EV%20Charging%20System')">
+          <div class="sc-chip">AI Engine</div>
+          <div class="sci">
+            <svg viewBox="0 0 380 154" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="154" fill="#04101e"/>
+              <rect x="70" y="82" width="190" height="38" rx="8" fill="rgba(0,229,255,.05)" stroke="rgba(0,229,255,.2)" stroke-width="1.5"/>
+              <path d="M98,82 Q115,52 148,52 L212,52 Q240,52 252,82" fill="rgba(0,229,255,.04)" stroke="rgba(0,229,255,.18)" stroke-width="1.5"/>
+              <circle cx="108" cy="122" r="13" fill="none" stroke="rgba(0,229,255,.3)" stroke-width="2"/>
+              <circle cx="108" cy="122" r="5" fill="rgba(0,229,255,.15)"/>
+              <circle cx="222" cy="122" r="13" fill="none" stroke="rgba(0,229,255,.3)" stroke-width="2"/>
+              <circle cx="222" cy="122" r="5" fill="rgba(0,229,255,.15)"/>
+              <rect x="258" y="87" width="18" height="26" rx="3" fill="rgba(0,229,255,.07)" stroke="rgba(0,229,255,.4)" stroke-width="1.5"/>
+              <line x1="267" y1="95" x2="267" y2="103" stroke="rgba(0,229,255,.6)" stroke-width="2"/>
+              <path d="M276,100 Q308,88 322,60" fill="none" stroke="rgba(0,229,255,.3)" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <rect x="308" y="22" width="44" height="80" rx="3" fill="rgba(0,229,255,.05)" stroke="rgba(0,229,255,.35)" stroke-width="1.5"/>
+              <rect x="315" y="32" width="30" height="22" rx="2" fill="rgba(0,229,255,.1)"/>
+              <text x="330" y="46" text-anchor="middle" font-size="14" fill="rgba(0,229,255,.8)">⚡</text>
+              <rect x="315" y="60" width="30" height="6" rx="3" fill="rgba(0,229,255,.1)"/>
+              <rect x="315" y="60" width="22" height="6" rx="3" fill="rgba(0,229,255,.5)"/>
+              <text x="330" y="80" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.4)">22kW</text>
+              <text x="165" y="73" text-anchor="middle" font-size="16" fill="rgba(0,229,255,.4)">⚡</text>
+            </svg>
+            <div class="sci-glow"></div>
+          </div>
+          <div class="scb">
+            <div class="sc-badge">EV</div>
+            <div class="sc-name">EV Charging System</div>
+            <div class="sc-desc">Analisis kebutuhan daya charger, kesiapan instalasi, proteksi grounding, dan upgrade daya.</div>
+          </div>
+          <div class="sc-arrow">→</div>
+        </div>
+
+        <div class="sc rv" style="transition-delay:.1s" onclick="wa('Hibrid%20PLTS%20PLN%20Genset')">
+          <div class="sc-chip">AI Engine</div>
+          <div class="sci">
+            <svg viewBox="0 0 380 154" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="154" fill="#04101e"/>
+              <circle cx="190" cy="77" r="28" fill="rgba(0,229,255,.06)" stroke="rgba(0,229,255,.38)" stroke-width="2"/>
+              <text x="190" y="73" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.7)">SMART</text>
+              <text x="190" y="84" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.7)">HUB</text>
+              <circle cx="72" cy="36" r="20" fill="rgba(255,214,0,.07)" stroke="rgba(255,214,0,.35)" stroke-width="1.5"/>
+              <text x="72" y="33" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(255,214,0,.7)">PLTS</text>
+              <text x="72" y="43" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(255,214,0,.4)">12kWp</text>
+              <line x1="90" y1="48" x2="164" y2="64" stroke="rgba(255,214,0,.3)" stroke-width="1.5"/>
+              <circle cx="308" cy="36" r="20" fill="rgba(0,229,255,.07)" stroke="rgba(0,229,255,.35)" stroke-width="1.5"/>
+              <text x="308" y="33" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.7)">PLN</text>
+              <text x="308" y="43" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.4)">7.7kVA</text>
+              <line x1="290" y1="48" x2="216" y2="64" stroke="rgba(0,229,255,.3)" stroke-width="1.5"/>
+              <circle cx="72" cy="120" r="20" fill="rgba(255,109,58,.07)" stroke="rgba(255,109,58,.35)" stroke-width="1.5"/>
+              <text x="72" y="117" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(255,109,58,.7)">GEN</text>
+              <text x="72" y="127" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(255,109,58,.4)">20kVA</text>
+              <line x1="90" y1="108" x2="164" y2="90" stroke="rgba(255,109,58,.3)" stroke-width="1.5"/>
+              <circle cx="308" cy="120" r="20" fill="rgba(0,230,118,.07)" stroke="rgba(0,230,118,.35)" stroke-width="1.5"/>
+              <text x="308" y="117" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,230,118,.7)">LOAD</text>
+              <text x="308" y="127" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,230,118,.4)">-40%</text>
+              <line x1="216" y1="90" x2="290" y2="108" stroke="rgba(0,230,118,.3)" stroke-width="1.5"/>
+            </svg>
+            <div class="sci-glow"></div>
+          </div>
+          <div class="scb">
+            <div class="sc-badge">Hibrid</div>
+            <div class="sc-name">Hibrid PLTS + PLN + Genset</div>
+            <div class="sc-desc">Strategi operasi optimal 3 sumber energi — kapan solar, kapan PLN, kapan genset nyala.</div>
+          </div>
+          <div class="sc-arrow">→</div>
+        </div>
+
+        <div class="sc rv" style="transition-delay:.15s" onclick="wa('Genset%20vs%20UPS%20Analyzer')">
+          <div class="sc-chip">AI Engine</div>
+          <div class="sci">
+            <svg viewBox="0 0 380 154" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="154" fill="#04101e"/>
+              <rect x="30" y="48" width="100" height="72" rx="3" fill="rgba(255,109,58,.05)" stroke="rgba(255,109,58,.28)" stroke-width="1.5"/>
+              <rect x="40" y="58" width="80" height="28" rx="2" fill="rgba(255,109,58,.05)"/>
+              <text x="80" y="75" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(255,109,58,.7)">GENSET</text>
+              <text x="80" y="85" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(255,109,58,.4)">20 kVA</text>
+              <rect x="46" y="94" width="28" height="14" rx="2" fill="rgba(255,109,58,.07)" stroke="rgba(255,109,58,.2)" stroke-width="1"/>
+              <text x="60" y="104" text-anchor="middle" font-family="monospace" font-size="6" fill="rgba(255,109,58,.4)">BBM</text>
+              <text x="80" y="132" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(255,109,58,.5)">~10s delay</text>
+              <line x1="190" y1="30" x2="190" y2="140" stroke="rgba(0,229,255,.12)" stroke-width="1" stroke-dasharray="4,4"/>
+              <text x="190" y="84" text-anchor="middle" font-family="monospace" font-size="13" fill="rgba(0,229,255,.28)">VS</text>
+              <rect x="250" y="48" width="100" height="72" rx="3" fill="rgba(0,229,255,.05)" stroke="rgba(0,229,255,.28)" stroke-width="1.5"/>
+              <rect x="260" y="58" width="80" height="28" rx="2" fill="rgba(0,229,255,.05)"/>
+              <text x="300" y="75" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(0,229,255,.7)">UPS</text>
+              <text x="300" y="85" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.4)">Online</text>
+              <rect x="266" y="94" width="20" height="16" rx="1" fill="none" stroke="rgba(0,229,255,.3)" stroke-width="1"/>
+              <rect x="273" y="91" width="6" height="3" rx="1" fill="rgba(0,229,255,.3)"/>
+              <rect x="267" y="95" width="14" height="14" rx="1" fill="rgba(0,229,255,.35)"/>
+              <text x="300" y="132" text-anchor="middle" font-family="monospace" font-size="8" fill="#00e676">✓ Instant</text>
+            </svg>
+            <div class="sci-glow"></div>
+          </div>
+          <div class="scb">
+            <div class="sc-badge">Backup Power</div>
+            <div class="sc-name">Genset vs UPS vs Sewa</div>
+            <div class="sc-desc">Analisis solusi backup power terbaik berdasarkan kebutuhan, lokasi, dan budget Anda.</div>
+          </div>
+          <div class="sc-arrow">→</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CAT 2: Hemat Energi -->
+    <div class="cpanel" id="cp2">
+      <div class="sgrid">
+
+        <div class="sc rv" onclick="wa('Audit%20Energi%20Efisiensi')">
+          <div class="sc-chip">AI Engine</div>
+          <div class="sci">
+            <svg viewBox="0 0 380 154" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="154" fill="#04101e"/>
+              <line x1="50" y1="128" x2="340" y2="128" stroke="rgba(0,229,255,.18)" stroke-width="1"/>
+              <rect x="62" y="60" width="34" height="68" rx="1" fill="rgba(255,109,58,.38)"/>
+              <rect x="108" y="40" width="34" height="88" rx="1" fill="rgba(255,109,58,.48)"/>
+              <rect x="154" y="72" width="34" height="56" rx="1" fill="rgba(255,214,0,.38)"/>
+              <rect x="200" y="82" width="34" height="46" rx="1" fill="rgba(255,214,0,.32)"/>
+              <rect x="246" y="94" width="34" height="34" rx="1" fill="rgba(0,229,255,.38)"/>
+              <rect x="292" y="100" width="34" height="28" rx="1" fill="rgba(0,230,118,.45)"/>
+              <polyline points="79,60 125,40 171,72 217,82 263,94 309,100"
+                fill="none" stroke="rgba(0,229,255,.45)" stroke-width="2" stroke-dasharray="4,3"/>
+              <text x="324" y="94" font-size="13" fill="#00e676">↓</text>
+              <text x="316" y="110" font-family="monospace" font-size="8" fill="#00e676">-38%</text>
+              <text x="79" y="144" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.28)">Jan</text>
+              <text x="125" y="144" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.28)">Feb</text>
+              <text x="171" y="144" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.28)">Mar</text>
+              <text x="217" y="144" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.28)">Apr</text>
+              <text x="263" y="144" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.28)">Mei</text>
+              <text x="309" y="144" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.28)">Jun</text>
+            </svg>
+            <div class="sci-glow"></div>
+          </div>
+          <div class="scb">
+            <div class="sc-badge">Efisiensi</div>
+            <div class="sc-name">Audit Energi & Efisiensi</div>
+            <div class="sc-desc">Analisis pola konsumsi, identifikasi pemborosan, simulasi skenario efisiensi, dan rekomendasi aksi.</div>
+          </div>
+          <div class="sc-arrow">→</div>
+        </div>
+
+        <div class="sc rv" style="transition-delay:.05s" onclick="wa('Audit%20Instalasi%20Keselamatan')">
+          <div class="sc-chip">Vision AI</div>
+          <div class="sci">
+            <svg viewBox="0 0 380 154" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="154" fill="#04101e"/>
+              <path d="M190,18 L272,52 L272,102 Q272,132 190,146 Q108,132 108,102 L108,52 Z"
+                fill="rgba(0,229,255,.04)" stroke="rgba(0,229,255,.28)" stroke-width="1.5"/>
+              <path d="M190,32 L258,62 L258,102 Q258,126 190,138 Q122,126 122,102 L122,62 Z"
+                fill="rgba(0,229,255,.03)" stroke="rgba(0,229,255,.13)" stroke-width="1"/>
+              <text x="190" y="98" text-anchor="middle" font-size="34" fill="rgba(0,229,255,.35)">✓</text>
+              <circle cx="62" cy="46" r="15" fill="rgba(255,68,68,.07)" stroke="rgba(255,68,68,.32)" stroke-width="1.5"/>
+              <text x="62" y="52" text-anchor="middle" font-size="13" fill="rgba(255,68,68,.7)">!</text>
+              <line x1="76" y1="54" x2="106" y2="72" stroke="rgba(255,68,68,.18)" stroke-width="1" stroke-dasharray="3,3"/>
+              <circle cx="318" cy="46" r="15" fill="rgba(255,214,0,.07)" stroke="rgba(255,214,0,.32)" stroke-width="1.5"/>
+              <text x="318" y="52" text-anchor="middle" font-size="12" fill="rgba(255,214,0,.7)">⚠</text>
+              <line x1="304" y1="54" x2="274" y2="72" stroke="rgba(255,214,0,.18)" stroke-width="1" stroke-dasharray="3,3"/>
+              <text x="190" y="150" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.28)">RISK SCORE: LOW ■■■■□</text>
+            </svg>
+            <div class="sci-glow"></div>
+          </div>
+          <div class="scb">
+            <div class="sc-badge">Keselamatan</div>
+            <div class="sc-name">Audit Instalasi & Keselamatan</div>
+            <div class="sc-desc">Upload foto instalasi — Vision AI evaluasi risiko, identifikasi bahaya, dan rekomendasikan perbaikan.</div>
+          </div>
+          <div class="sc-arrow">→</div>
+        </div>
+
+        <div class="sc rv" style="transition-delay:.1s" onclick="wa('Second%20Opinion%20Kelistrikan')">
+          <div class="sc-chip">AI Engine</div>
+          <div class="sci">
+            <svg viewBox="0 0 380 154" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="154" fill="#04101e"/>
+              <rect x="70" y="22" width="100" height="110" rx="2" fill="none" stroke="rgba(0,229,255,.18)" stroke-width="1.5"/>
+              <rect x="80" y="33" width="80" height="6" rx="1" fill="rgba(0,229,255,.14)"/>
+              <rect x="80" y="45" width="60" height="3" rx="1" fill="rgba(0,229,255,.07)"/>
+              <rect x="80" y="53" width="68" height="3" rx="1" fill="rgba(0,229,255,.07)"/>
+              <rect x="80" y="61" width="52" height="3" rx="1" fill="rgba(0,229,255,.07)"/>
+              <rect x="80" y="78" width="80" height="6" rx="1" fill="rgba(255,109,58,.14)"/>
+              <rect x="80" y="90" width="64" height="3" rx="1" fill="rgba(255,109,58,.07)"/>
+              <rect x="80" y="98" width="70" height="3" rx="1" fill="rgba(255,109,58,.07)"/>
+              <circle cx="268" cy="72" r="38" fill="none" stroke="rgba(0,229,255,.35)" stroke-width="1.5"/>
+              <circle cx="268" cy="72" r="30" fill="rgba(0,229,255,.03)"/>
+              <line x1="294" y1="98" x2="314" y2="118" stroke="rgba(0,229,255,.35)" stroke-width="2.5" stroke-linecap="round"/>
+              <text x="268" y="80" text-anchor="middle" font-size="22" fill="rgba(0,229,255,.5)">🔍</text>
+              <line x1="174" y1="77" x2="228" y2="72" stroke="rgba(0,229,255,.25)" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <polygon points="228,69 235,72 228,75" fill="rgba(0,229,255,.4)"/>
+            </svg>
+            <div class="sci-glow"></div>
+          </div>
+          <div class="scb">
+            <div class="sc-badge">Advisory</div>
+            <div class="sc-name">Konsultasi & Second Opinion</div>
+            <div class="sc-desc">Review desain vendor, validasi spesifikasi teknis, dan pendapat ahli independen yang objektif.</div>
+          </div>
+          <div class="sc-arrow">→</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CAT 3: AI Tools Gratis -->
+    <div class="cpanel" id="cp3">
+      <div class="sgrid">
+
+        <div class="sc rv" onclick="window.location.href='tools.html'">
+          <div class="sc-chip free">GRATIS ⚡</div>
+          <div class="sci">
+            <svg viewBox="0 0 380 154" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="154" fill="#04101e"/>
+              <text x="72" y="54" text-anchor="middle" font-size="26" fill="rgba(0,229,255,.32)">❄️</text>
+              <text x="72" y="70" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.28)">900W</text>
+              <text x="140" y="54" text-anchor="middle" font-size="24" fill="rgba(0,229,255,.32)">📺</text>
+              <text x="140" y="70" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.28)">80W</text>
+              <text x="208" y="54" text-anchor="middle" font-size="24" fill="rgba(255,214,0,.32)">💡</text>
+              <text x="208" y="70" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(255,214,0,.28)">60W</text>
+              <text x="276" y="54" text-anchor="middle" font-size="24" fill="rgba(255,109,58,.32)">🌊</text>
+              <text x="276" y="70" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(255,109,58,.28)">350W</text>
+              <text x="190" y="90" text-anchor="middle" font-size="14" fill="rgba(0,229,255,.35)">⬇</text>
+              <rect x="90" y="100" width="200" height="38" rx="2" fill="rgba(0,229,255,.05)" stroke="rgba(0,229,255,.28)" stroke-width="1"/>
+              <text x="190" y="114" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(0,229,255,.45)">ESTIMASI TAGIHAN</text>
+              <text x="190" y="130" text-anchor="middle" font-family="monospace" font-size="13" fill="#00e5ff">Rp 487.200</text>
+            </svg>
+            <div class="sci-glow"></div>
+          </div>
+          <div class="scb">
+            <div class="sc-badge free">AI Tool Gratis</div>
+            <div class="sc-name">Estimator Tagihan Listrik</div>
+            <div class="sc-desc">Input peralatan elektronik → AI hitung tagihan, temukan biang boros, rekomendasikan penggantian.</div>
+          </div>
+          <div class="sc-arrow">→</div>
+        </div>
+
+        <div class="sc rv" style="transition-delay:.05s" onclick="window.location.href='tools.html'">
+          <div class="sc-chip free">GRATIS ⚡</div>
+          <div class="sci">
+            <svg viewBox="0 0 380 154" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="154" fill="#04101e"/>
+              <rect x="54" y="28" width="272" height="98" rx="2" fill="none" stroke="rgba(0,229,255,.13)" stroke-width="1"/>
+              <rect x="54" y="28" width="272" height="20" rx="2" fill="rgba(0,229,255,.06)"/>
+              <text x="190" y="42" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(0,229,255,.55)" letter-spacing="1">GOLONGAN TARIF PLN</text>
+              <line x1="54" y1="68" x2="326" y2="68" stroke="rgba(0,229,255,.07)" stroke-width=".5"/>
+              <line x1="54" y1="90" x2="326" y2="90" stroke="rgba(0,229,255,.07)" stroke-width=".5"/>
+              <line x1="54" y1="112" x2="326" y2="112" stroke="rgba(0,229,255,.07)" stroke-width=".5"/>
+              <line x1="174" y1="48" x2="174" y2="126" stroke="rgba(0,229,255,.07)" stroke-width=".5"/>
+              <line x1="274" y1="48" x2="274" y2="126" stroke="rgba(0,229,255,.07)" stroke-width=".5"/>
+              <text x="114" y="62" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.38)">R-1/1300VA</text>
+              <text x="224" y="62" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.38)">Rp 1.444</text>
+              <text x="300" y="62" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(255,109,58,.5)">✗ BOROS</text>
+              <text x="114" y="84" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.38)">R-1/2200VA</text>
+              <text x="224" y="84" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.38)">Rp 1.444</text>
+              <text x="300" y="84" text-anchor="middle" font-family="monospace" font-size="7" fill="#00e676">✓ OPTIMAL</text>
+              <text x="114" y="106" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.38)">R-2/3500VA</text>
+              <text x="224" y="106" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.38)">Rp 1.699</text>
+              <text x="300" y="106" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(255,109,58,.5)">✗ MAHAL</text>
+              <text x="190" y="138" text-anchor="middle" font-family="monospace" font-size="8" fill="#00e676">HEMAT Rp 120.000/bulan →</text>
+            </svg>
+            <div class="sci-glow"></div>
+          </div>
+          <div class="scb">
+            <div class="sc-badge free">AI Tool Gratis</div>
+            <div class="sc-name">Pendeteksi Golongan Tarif Salah</div>
+            <div class="sc-desc">Cek apakah Anda membayar lebih karena golongan tarif PLN yang tidak optimal.</div>
+          </div>
+          <div class="sc-arrow">→</div>
+        </div>
+
+        <div class="sc rv" style="transition-delay:.1s" onclick="window.location.href='tools.html'">
+          <div class="sc-chip star">★ Unggulan</div>
+          <div class="sci">
+            <svg viewBox="0 0 380 154" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="154" fill="#04101e"/>
+              <circle cx="148" cy="77" r="52" fill="none" stroke="rgba(0,229,255,.07)" stroke-width="1"/>
+              <circle cx="148" cy="77" r="38" fill="none" stroke="rgba(0,229,255,.11)" stroke-width="1"/>
+              <circle cx="148" cy="77" r="24" fill="none" stroke="rgba(0,229,255,.18)" stroke-width="1"/>
+              <circle cx="148" cy="77" r="11" fill="rgba(0,229,255,.12)" stroke="rgba(0,229,255,.4)" stroke-width="1.5"/>
+              <line x1="52" y1="26" x2="141" y2="74" stroke="rgba(0,229,255,.5)" stroke-width="2.5" stroke-linecap="round"/>
+              <polygon points="143,77 136,67 148,69" fill="rgba(0,229,255,.7)"/>
+              <text x="148" y="81" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.8)">40%</text>
+              <rect x="240" y="22" width="110" height="110" rx="2" fill="none" stroke="rgba(0,229,255,.1)" stroke-width="1"/>
+              <text x="295" y="36" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.35)">ROADMAP</text>
+              <text x="245" y="52" font-family="monospace" font-size="7" fill="#00e676">W1▸</text><text x="263" y="52" font-family="monospace" font-size="6" fill="rgba(0,229,255,.38)">Ganti lampu LED</text>
+              <text x="245" y="66" font-family="monospace" font-size="7" fill="#00e676">W2▸</text><text x="263" y="66" font-family="monospace" font-size="6" fill="rgba(0,229,255,.38)">Atur jadwal AC</text>
+              <text x="245" y="80" font-family="monospace" font-size="7" fill="rgba(255,214,0,.6)">M2▸</text><text x="263" y="80" font-family="monospace" font-size="6" fill="rgba(0,229,255,.38)">Ganti AC Inverter</text>
+              <text x="245" y="94" font-family="monospace" font-size="7" fill="rgba(255,109,58,.6)">M4▸</text><text x="263" y="94" font-family="monospace" font-size="6" fill="rgba(0,229,255,.38)">Water heater surya</text>
+              <text x="245" y="108" font-family="monospace" font-size="7" fill="rgba(0,229,255,.3)">M6▸</text><text x="263" y="108" font-family="monospace" font-size="6" fill="rgba(0,229,255,.28)">Pasang PLTS 3kWp</text>
+              <text x="295" y="124" text-anchor="middle" font-family="monospace" font-size="8" fill="#00e676">HEMAT: -40% ✓</text>
+            </svg>
+            <div class="sci-glow"></div>
+          </div>
+          <div class="scb">
+            <div class="sc-badge star">★ Unggulan Gratis</div>
+            <div class="sc-name">Goal-Based Hemat Listrik</div>
+            <div class="sc-desc">Tentukan target hemat (misal 40%) → AI buatkan roadmap aksi spesifik, bertahap, dan realistis.</div>
+          </div>
+          <div class="sc-arrow">→</div>
+        </div>
+
+        <div class="sc rv" style="transition-delay:.15s" onclick="window.location.href='tools.html'">
+          <div class="sc-chip free">GRATIS ⚡</div>
+          <div class="sci">
+            <svg viewBox="0 0 380 154" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="154" fill="#04101e"/>
+              <rect x="54" y="22" width="272" height="110" rx="2" fill="rgba(0,229,255,.03)" stroke="rgba(0,229,255,.15)" stroke-width="1"/>
+              <rect x="54" y="22" width="272" height="18" rx="2" fill="rgba(0,229,255,.06)"/>
+              <text x="190" y="35" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(0,229,255,.55)" letter-spacing="1">KALKULATOR Cos φ / kVAR</text>
+              <line x1="54" y1="56" x2="326" y2="56" stroke="rgba(0,229,255,.07)" stroke-width=".5"/>
+              <line x1="54" y1="80" x2="326" y2="80" stroke="rgba(0,229,255,.07)" stroke-width=".5"/>
+              <line x1="54" y1="104" x2="326" y2="104" stroke="rgba(0,229,255,.07)" stroke-width=".5"/>
+              <text x="92" y="50" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.35)">Cos φ Saat Ini</text>
+              <text x="92" y="62" text-anchor="middle" font-family="monospace" font-size="12" fill="rgba(255,109,58,.7)">0.72</text>
+              <text x="190" y="50" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.35)">Denda/Bulan</text>
+              <text x="190" y="62" text-anchor="middle" font-family="monospace" font-size="10" fill="rgba(255,68,68,.7)">Rp 420rb</text>
+              <text x="300" y="50" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.35)">Setelah Kapasitor</text>
+              <text x="300" y="62" text-anchor="middle" font-family="monospace" font-size="12" fill="#00e676">0.95</text>
+              <text x="92" y="74" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.35)">kVAR Butuh</text>
+              <text x="92" y="86" text-anchor="middle" font-family="monospace" font-size="10" fill="rgba(0,229,255,.7)">18.5 kVAR</text>
+              <text x="190" y="74" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.35)">Investasi</text>
+              <text x="190" y="86" text-anchor="middle" font-family="monospace" font-size="10" fill="rgba(255,214,0,.7)">Rp 8.5jt</text>
+              <text x="300" y="74" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(0,229,255,.35)">Payback</text>
+              <text x="300" y="86" text-anchor="middle" font-family="monospace" font-size="10" fill="#00e676">1.7 thn</text>
+              <text x="190" y="120" text-anchor="middle" font-family="monospace" font-size="8" fill="#00e676">HEMAT Rp 5jt/tahun setelah dipasang</text>
+            </svg>
+            <div class="sci-glow"></div>
+          </div>
+          <div class="scb">
+            <div class="sc-badge free">AI Tool Gratis</div>
+            <div class="sc-name">Kalkulator Denda Cos φ / kVAR</div>
+            <div class="sc-desc">Hitung berapa denda PLN yang Anda bayar tiap bulan tanpa sadar dan ROI pasang kapasitor bank.</div>
+          </div>
+          <div class="sc-arrow">→</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CTA Tools -->
+    <div style="text-align:center;margin-top:40px" class="rv">
+      <a href="tools.html" class="btn-p" style="display:inline-flex">⚡ Coba Semua AI Tools Gratis →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec" id="why">
+  <div class="si">
+    <div class="rv">
+      <div class="elabel">Keunggulan Kami</div>
+      <h2 class="sh">Mengapa <em>VoltisAI?</em></h2>
+    </div>
+    <div class="why-list">
+      <div class="wi rv"><div class="wi-ico">🇮🇩</div><div class="wi-t"><strong>Pertama di Indonesia</strong><span>Dibangun khusus untuk standar dan regulasi kelistrikan Indonesia, bukan adaptasi platform luar negeri.</span></div></div>
+      <div class="wi rv" style="transition-delay:.07s"><div class="wi-ico">⚡</div><div class="wi-t"><strong>Hasil dalam Menit</strong><span>Laporan teknis yang biasanya 3–5 hari selesai dalam hitungan menit dengan akurasi tinggi.</span></div></div>
+      <div class="wi rv" style="transition-delay:.14s"><div class="wi-ico">🔒</div><div class="wi-t"><strong>Independen & Objektif</strong><span>Tidak terafiliasi vendor manapun. Rekomendasi murni berbasis analisis teknis AI.</span></div></div>
+      <div class="wi rv" style="transition-delay:.21s"><div class="wi-ico">🎓</div><div class="wi-t"><strong>Divalidasi Engineer</strong><span>Setiap laporan AI divalidasi engineer sistem tenaga listrik berpengalaman.</span></div></div>
+    </div>
+    <div class="kpis rv" style="transition-delay:.1s">
+      <div class="kpi"><div class="kv">17</div><div class="kl">Layanan & AI Tools aktif</div></div>
+      <div class="kpi"><div class="kv">&lt;30'</div><div class="kl">Rata-rata selesai laporan</div></div>
+      <div class="kpi"><div class="kv">40%</div><div class="kl">Rata-rata hemat energi klien</div></div>
+      <div class="kpi"><div class="kv">5.0</div><div class="kl">Rating kepuasan klien</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HARGA -->
+<section class="sec" id="harga">
+  <div class="si">
+    <div class="rv">
+      <div class="elabel">Paket Layanan</div>
+      <h2 class="sh">Harga <em>Transparan</em></h2>
+      <p class="sp">Semua paket termasuk laporan PDF dan konsultasi lanjut via WhatsApp. AI Tools selamanya gratis.</p>
+    </div>
+    <div class="pgrid">
+      <div class="pc rv">
+        <div class="pc-tier">Paket Starter</div>
+        <div class="pc-name">Konsultasi Dasar</div>
+        <div class="pc-tag">Rumah tinggal & UMKM kecil</div>
+        <div class="pc-price">Rp 299rb</div>
+        <div class="pc-per">per sesi</div>
+        <div class="pc-div"></div>
+        <ul class="pcf">
+          <li>Pilih 1 layanan konsultasi</li>
+          <li>Analisis AI otomatis</li>
+          <li>Laporan PDF 5–10 halaman</li>
+          <li>Tindak lanjut via WhatsApp</li>
+          <li>Selesai dalam 30 menit</li>
+        </ul>
+        <a href="https://wa.me/6285260409720?text=Halo%2C%20saya%20mau%20Paket%20Starter%20VoltisAI" target="_blank" class="bpc bg">Pilih Paket Ini</a>
+      </div>
+      <div class="pc feat rv">
+        <div class="pc-rib">⚡ Populer</div>
+        <div class="pc-tier">Paket Professional</div>
+        <div class="pc-name">Konsultasi Lengkap</div>
+        <div class="pc-tag">Gedung, industri & developer</div>
+        <div class="pc-price">Rp 799rb</div>
+        <div class="pc-per">per sesi</div>
+        <div class="pc-div"></div>
+        <ul class="pcf">
+          <li>Hingga 3 layanan kombinasi</li>
+          <li>Analisis AI + validasi engineer</li>
+          <li>Laporan PDF 15–25 halaman</li>
+          <li>Review SLD atau dokumen vendor</li>
+          <li>Video call 30 menit penjelasan</li>
+          <li>1× revisi gratis</li>
+        </ul>
+        <a href="https://wa.me/6285260409720?text=Halo%2C%20saya%20mau%20Paket%20Professional%20VoltisAI" target="_blank" class="bpc bc">Pilih Paket Ini</a>
+      </div>
+      <div class="pc rv">
+        <div class="pc-tier">Paket Enterprise</div>
+        <div class="pc-name">Retainer Bulanan</div>
+        <div class="pc-tag">Perusahaan & kontraktor aktif</div>
+        <div class="pc-price">Custom</div>
+        <div class="pc-per">mulai Rp 3jt / bulan</div>
+        <div class="pc-div"></div>
+        <ul class="pcf">
+          <li>Konsultasi unlimited semua layanan</li>
+          <li>Dedicated engineer pendamping</li>
+          <li>Prioritas respons maks. 2 jam</li>
+          <li>White-label laporan</li>
+          <li>Review tender & RAB kelistrikan</li>
+        </ul>
+        <a href="https://wa.me/6285260409720?text=Halo%2C%20saya%20ingin%20info%20Enterprise%20VoltisAI" target="_blank" class="bpc bg">Hubungi Kami</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTI -->
+<section class="sec" id="testi">
+  <div class="si">
+    <div class="rv">
+      <div class="elabel">Testimoni</div>
+      <h2 class="sh">Kata <em>Klien Kami</em></h2>
+    </div>
+    <div class="tgrid">
+      <div class="tc rv"><div class="tc-b">PLTS · Layanan E</div><div class="tc-s">★★★★★</div><div class="tc-q">"Dalam 20 menit sudah dapat laporan PLTS lengkap beserta ROI-nya. Vendor solar yang minta 3 hari, VoltisAI selesai 1 jam."</div><div class="tc-n">Budi Santoso</div><div class="tc-r">Pemilik Villa · Bali</div></div>
+      <div class="tc rv" style="transition-delay:.07s"><div class="tc-b">Audit Energi</div><div class="tc-s">★★★★★</div><div class="tc-q">"Tagihan listrik pabrik turun 35% setelah ikuti rekomendasi VoltisAI. Investasi konsultasi balik modal 2 bulan pertama."</div><div class="tc-n">Siti Rahayu</div><div class="tc-r">Manajer Operasional · Pabrik, Bandung</div></div>
+      <div class="tc rv" style="transition-delay:.14s"><div class="tc-b">EV Charging</div><div class="tc-s">★★★★★</div><div class="tc-q">"Mau pasang 6 EV charger tapi bingung upgrade daya berapa. VoltisAI kasih solusi lengkap termasuk panel dan grounding."</div><div class="tc-n">Andi Wijaya</div><div class="tc-r">Facility Manager · Gedung, Jakarta</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="sec" id="form">
+  <div class="si">
+    <div class="rv">
+      <div class="elabel">Hubungi Kami</div>
+      <h2 class="sh">Konsultasi <em>Gratis</em></h2>
+      <p class="sp">Ceritakan kebutuhan Anda. Kami respons dalam 2 jam di jam kerja.</p>
+      <div class="cinfo">
+        <div class="crow"><div class="cico">💬</div><div><div class="clbl">WhatsApp</div><div class="cval">+62 852-6040-9720</div></div></div>
+        <div class="crow"><div class="cico">⏰</div><div><div class="clbl">Jam Layanan</div><div class="cval">Senin–Sabtu, 08.00–20.00 WIB</div></div></div>
+        <div class="crow"><div class="cico">📍</div><div><div class="clbl">Area</div><div class="cval">Seluruh Indonesia (Online & Lapangan)</div></div></div>
+      </div>
+    </div>
+    <div class="fbox rv">
+      <div class="ft">Kirim Pertanyaan</div>
+      <div class="fs">Isi form, kami balas via WhatsApp</div>
+      <div class="fr">
+        <div class="fg"><label>Nama *</label><input type="text" id="fn" placeholder="Nama Anda"></div>
+        <div class="fg"><label>WhatsApp *</label><input type="tel" id="fw" placeholder="08xx"></div>
+      </div>
+      <div class="fg"><label>Layanan yang Dibutuhkan</label>
+        <select id="fl">
+          <option value="">-- Pilih --</option>
+          <optgroup label="Instalasi & Perencanaan">
+            <option>Pasang Baru & Perubahan Daya</option>
+            <option>Konsultasi Kapasitas Trafo</option>
+            <option>Penyusunan / Review SLD</option>
+            <option>Desain Kelistrikan UMKM</option>
+            <option>Commissioning & Technical Advisory</option>
+            <option>Studi Kelayakan & Load Growth</option>
+          </optgroup>
+          <optgroup label="Energi Terbarukan & Backup">
+            <option>PLTS Solar Panel</option>
+            <option>EV Charging System</option>
+            <option>Hibrid PLTS + PLN + Genset</option>
+            <option>Genset vs UPS Analyzer</option>
+          </optgroup>
+          <optgroup label="Hemat Energi">
+            <option>Audit Energi & Efisiensi</option>
+            <option>Audit Instalasi & Keselamatan</option>
+            <option>Second Opinion Kelistrikan</option>
+          </optgroup>
+          <option>Belum tahu, minta rekomendasi</option>
+        </select>
+      </div>
+      <div class="fg"><label>Ceritakan Kebutuhan Anda</label><textarea id="fd" placeholder="Contoh: ruko 3 lantai ingin pasang PLTS dan tambah daya..."></textarea></div>
+      <div class="fr">
+        <div class="fg"><label>Kota</label><input type="text" id="fk" placeholder="Jakarta, Bandung..."></div>
+        <div class="fg"><label>Budget Estimasi</label>
+          <select id="fb">
+            <option value="">--</option>
+            <option>Di bawah Rp 500rb</option>
+            <option>Rp 500rb – 2jt</option>
+            <option>Rp 2–10jt</option>
+            <option>Di atas Rp 10jt</option>
+          </select>
+        </div>
+      </div>
+      <a href="#" class="bsend" onclick="sendWA(event)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Kirim via WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ftop">
+    <div><a href="#" class="flogo">Voltis<em>AI</em></a><p class="ftag">Platform konsultasi kelistrikan berbasis AI pertama di Indonesia.</p></div>
+    <div class="fcol"><h4>Layanan</h4><ul><li><a href="#svc">Instalasi & Perencanaan</a></li><li><a href="#svc">PLTS & EV Charging</a></li><li><a href="#svc">Audit Energi</a></li><li><a href="tools.html">AI Tools Gratis</a></li></ul></div>
+    <div class="fcol"><h4>Info</h4><ul><li><a href="#why">Tentang Kami</a></li><li><a href="#harga">Harga</a></li><li><a href="#testi">Testimoni</a></li><li><a href="#form">Kontak</a></li></ul></div>
+    <div class="fcol"><h4>Kontak</h4><ul><li><a href="https://wa.me/6285260409720">+62 852-6040-9720</a></li><li><a href="#">Senin–Sabtu 08–20 WIB</a></li><li><a href="#">Seluruh Indonesia</a></li></ul></div>
+  </div>
+  <div class="fbot">
+    <div class="fcp">© 2025 VoltisAI. Hak cipta dilindungi.</div>
+    <div class="fbadge"><span class="fdot"></span>Pertama di Indonesia · AI-Powered</div>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<div class="waf">
+  <div class="wab" id="wab">⚡ Konsultasi Gratis!</div>
+  <a href="https://wa.me/6285260409720?text=Halo%20VoltisAI%2C%20ingin%20konsultasi%20gratis" target="_blank" class="wabtn">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<script>
+// Category tabs
+function cat(i){
+  document.querySelectorAll('.ctab').forEach((t,j)=>t.classList.toggle('on',j===i));
+  document.querySelectorAll('.cpanel').forEach((p,j)=>p.classList.toggle('on',j===i));
+}
+
+// WA helper
+function wa(svc){
+  window.open(`https://wa.me/6285260409720?text=Halo%20VoltisAI%2C%20saya%20ingin%20konsultasi%20${svc}`,'_blank');
+}
+
+// Form send
+function sendWA(e){
+  e.preventDefault();
+  const n=document.getElementById('fn').value.trim();
+  const w=document.getElementById('fw').value.trim();
+  if(!n||!w){alert('Mohon isi nama dan nomor WhatsApp.');return;}
+  const l=document.getElementById('fl').value||'-';
+  const d=document.getElementById('fd').value.trim()||'-';
+  const k=document.getElementById('fk').value.trim()||'-';
+  const b=document.getElementById('fb').value||'-';
+  const msg=`Halo VoltisAI! ⚡\n\n*Nama:* ${n}\n*WA:* ${w}\n*Layanan:* ${l}\n*Kota:* ${k}\n*Budget:* ${b}\n\n*Kebutuhan:*\n${d}\n\n_Dari website VoltisAI_`;
+  window.open('https://wa.me/6285260409720?text='+encodeURIComponent(msg),'_blank');
+}
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('in'),i*55)});
+},{threshold:.1});
+document.querySelectorAll('.rv').forEach(r=>obs.observe(r));
+
+// Hide WA bubble
+setTimeout(()=>{const b=document.getElementById('wab');if(b)b.style.opacity='0';},5000);
+</script>
+</body>
+</html>
